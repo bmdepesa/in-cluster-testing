@@ -1,0 +1,1486 @@
+{
+ "selected": [
+  {
+   "file": "tests/validation/auth/kubeapiauth/kubeapiauth_ace_test.go",
+   "pkg": "validation/auth/kubeapiauth",
+   "funcs": [
+    "TestKubeAPIAuthACESuite"
+   ],
+   "tests": 13,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/auth/kubeapiauth/kubeapiauth_tokenreview_test.go",
+   "pkg": "validation/auth/kubeapiauth",
+   "funcs": [
+    "TestKubeAPIAuthTokenReviewSuite"
+   ],
+   "tests": 10,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/auth/kubeconfigs/kubeconfigs_watchlist_test.go",
+   "pkg": "validation/auth/kubeconfigs",
+   "funcs": [
+    "TestKubeconfigWatchListTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/ext_token_test.go",
+   "pkg": "validation/auth/tokens",
+   "funcs": [
+    "TestExtTokenTestSuite"
+   ],
+   "tests": 28,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/ext_token_watchlist_test.go",
+   "pkg": "validation/auth/tokens",
+   "funcs": [
+    "TestExtTokenWatchListTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/legacy_token_manager_ext_compatibility_test.go",
+   "pkg": "validation/auth/tokens",
+   "funcs": [
+    "TestLegacyTokenManagerExtTokenCompatibilityTest"
+   ],
+   "tests": 3,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13 && !2.14",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/token_test.go",
+   "pkg": "validation/auth/tokens",
+   "funcs": [
+    "TestTokenTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || sanity) && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/ttl/additional_checks_ttl_test.go",
+   "pkg": "validation/auth/tokens/ttl",
+   "funcs": [
+    "TestTokenTTLAdditionalChecksTestSuite"
+   ],
+   "tests": 14,
+   "profile": "P1",
+   "tier": "disruptive",
+   "state": [
+    "modifies Rancher settings",
+    "may restart Rancher/workloads"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/auth/tokens/ttl/ext_token_ttl_test.go",
+   "pkg": "validation/auth/tokens/ttl",
+   "funcs": [
+    "TestExtTokenTTLTestSuite"
+   ],
+   "tests": 18,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/tokens/ttl/kubeconfig_token_ttl_test.go",
+   "pkg": "validation/auth/tokens/ttl",
+   "funcs": [
+    "TestKubeconfigTokenTTLTestSuite"
+   ],
+   "tests": 35,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/auth/tokens/ttl/v3_token_ttl_test.go",
+   "pkg": "validation/auth/tokens/ttl",
+   "funcs": [
+    "TestV3TokenTTLTestSuite"
+   ],
+   "tests": 14,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/useractivity/useractivity_test.go",
+   "pkg": "validation/auth/useractivity",
+   "funcs": [
+    "TestUserActivityTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P0",
+   "tier": "settings",
+   "state": [
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.16",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/auth/users/users_test.go",
+   "pkg": "validation/auth/users",
+   "funcs": [
+    "TestPapiUsersTestSuite"
+   ],
+   "tests": 40,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags",
+    "modifies Rancher settings"
+   ],
+   "versions": [
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/configmaps/generatedfields_test.go",
+   "pkg": "validation/configmaps",
+   "funcs": [
+    "TestConfigMapTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(infra.any || cluster.any || sanity || validation || pit.weekly) && !stress && !extended",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/nodeannotations/node_annotation_test.go",
+   "pkg": "validation/nodeannotations",
+   "funcs": [
+    "TestNodeAnnotationsTestSuite"
+   ],
+   "tests": 3,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended || pit.weekly) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/project_scoped_secrets_cross_cluster_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestProjectScopedSecretCrossClusterTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_extended_resource_quota_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestProjectsExtendedResourceQuotaTestSuite"
+   ],
+   "tests": 20,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_namespace_move_rbac_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestNamespaceMoveTestSuite"
+   ],
+   "tests": 10,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_negative_resource_quota_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestProjectsNegativeResourceQuotaTestSuite"
+   ],
+   "tests": 13,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_rbac_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestRbacProjectTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_resource_quota_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestProjectsResourceQuotaTestSuite"
+   ],
+   "tests": 10,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/projects/projects_test.go",
+   "pkg": "validation/projects",
+   "funcs": [
+    "TestProjectsTestSuite"
+   ],
+   "tests": 7,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/publicapi/crdgeneration/crd_generation_test.go",
+   "pkg": "validation/publicapi/crdgeneration",
+   "funcs": [
+    "TestCRDGenTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || sanity) && !stress && !extended",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/aggregatedclusterroles/aggregated_cluster_roles_cleanup_test.go",
+   "pkg": "validation/rbac/aggregatedclusterroles",
+   "funcs": [
+    "TestAggregatedClusterRolesCleanupTestSuite"
+   ],
+   "tests": 10,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/aggregatedclusterroles/aggregated_cluster_roles_crtb_test.go",
+   "pkg": "validation/rbac/aggregatedclusterroles",
+   "funcs": [
+    "TestAggregatedClusterRolesCrtbTestSuite"
+   ],
+   "tests": 13,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/aggregatedclusterroles/aggregated_cluster_roles_prtb_test.go",
+   "pkg": "validation/rbac/aggregatedclusterroles",
+   "funcs": [
+    "TestAggregatedClusterRolesPrtbTestSuite"
+   ],
+   "tests": 14,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/aggregatedclusterroles/cluster_scoped_rules_lifecycle_test.go",
+   "pkg": "validation/rbac/aggregatedclusterroles",
+   "funcs": [
+    "TestClusterScopedRulesLifecycleTestSuite"
+   ],
+   "tests": 17,
+   "profile": "P1",
+   "tier": "disruptive",
+   "state": [
+    "toggles feature flags",
+    "may restart Rancher/workloads"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.10 && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/rbac/aggregatedclusterroles/cluster_scoped_rules_test.go",
+   "pkg": "validation/rbac/aggregatedclusterroles",
+   "funcs": [
+    "TestClusterScopedRulesTestSuite"
+   ],
+   "tests": 24,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.10 && !2.11 && !2.12 && !2.13 && !2.14 && !2.15",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/certificates/certificate_rbac_test.go",
+   "pkg": "validation/rbac/certificates",
+   "funcs": [
+    "TestCertificateRBACTestSuite"
+   ],
+   "tests": 5,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/clusterandprojectroles/cluster_role_test.go",
+   "pkg": "validation/rbac/clusterandprojectroles",
+   "funcs": [
+    "TestClusterRoleTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/clusterandprojectroles/manage_workloads_role_test.go",
+   "pkg": "validation/rbac/clusterandprojectroles",
+   "funcs": [
+    "TestManageWorkloadsRoleTestSuite"
+   ],
+   "tests": 7,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/clusterandprojectroles/project_role_test.go",
+   "pkg": "validation/rbac/clusterandprojectroles",
+   "funcs": [
+    "TestProjectRolesTestSuite"
+   ],
+   "tests": 4,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/configmaps/configmaps_rbac_test.go",
+   "pkg": "validation/rbac/configmaps",
+   "funcs": [
+    "TestConfigMapRBACTestSuite"
+   ],
+   "tests": 7,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/crtb/crtb_create_steve_test.go",
+   "pkg": "validation/rbac/crtb",
+   "funcs": [
+    "TestCRTBGenTestSuite"
+   ],
+   "tests": 9,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || sanity) && !stress && !extended",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/crtb/crtb_status_field_test.go",
+   "pkg": "validation/rbac/crtb",
+   "funcs": [
+    "TestCRTBStatusFieldTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || stress) && !sanity && !extended && !2.8 && !2.9 && !2.10",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/globalroles/global_roles_test.go",
+   "pkg": "validation/rbac/globalroles",
+   "funcs": [
+    "TestGlobalRolesTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/globalroles/rbac_global_roles_test.go",
+   "pkg": "validation/rbac/globalroles",
+   "funcs": [
+    "TestRbacGlobalRolesTestSuite"
+   ],
+   "tests": 5,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/globalroles/standarduser_manage_users_test.go",
+   "pkg": "validation/rbac/globalroles",
+   "funcs": [
+    "TestStandardUserManageUsersTestSuite"
+   ],
+   "tests": 5,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/globalrolesv2/inheritednamespacedrules/inheritednamespacedrules_escalation_test.go",
+   "pkg": "validation/rbac/globalrolesv2/inheritednamespacedrules",
+   "funcs": [
+    "TestInheritedNamespacedRulesEscalationTestSuite"
+   ],
+   "tests": 15,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13 && !2.14",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/globalrolesv2/inheritednamespacedrules/inheritednamespacedrules_test.go",
+   "pkg": "validation/rbac/globalrolesv2/inheritednamespacedrules",
+   "funcs": [
+    "TestInheritedNamespacedRulesTestSuite"
+   ],
+   "tests": 25,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13 && !2.14",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/grb/grb_status_field_test.go",
+   "pkg": "validation/rbac/grb",
+   "funcs": [
+    "TestGlobalRoleBindingStatusFieldTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/grb/grb_upn_test.go",
+   "pkg": "validation/rbac/grb",
+   "funcs": [
+    "TestGlobalRolesUserPrincipalNameTestSuite"
+   ],
+   "tests": 4,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/ingress/ingress_rbac_test.go",
+   "pkg": "validation/rbac/ingress",
+   "funcs": [
+    "TestIngressRBACTestSuite"
+   ],
+   "tests": 5,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/psa/deprecated_restrictedadmin_test.go",
+   "pkg": "validation/rbac/psa",
+   "funcs": [
+    "TestRBACPSARATestSuite"
+   ],
+   "tests": 3,
+   "profile": "P0",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10"
+   ],
+   "build": "(validation || infra.any || cluster.any || stress) && !sanity && !extended && (2.8 || 2.9 || 2.10)",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/psa/project_updatepsa_test.go",
+   "pkg": "validation/rbac/psa",
+   "funcs": [
+    "TestProjectUpdatePsaTestSuite"
+   ],
+   "tests": 7,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/psa/psa_test.go",
+   "pkg": "validation/rbac/psa",
+   "funcs": [
+    "TestRBACPSATestSuite"
+   ],
+   "tests": 3,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || stress) && !sanity && !extended",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/secrets/rbac_opaque_secrets_test.go",
+   "pkg": "validation/rbac/secrets",
+   "funcs": [
+    "TestRbacOpaqueSecretTestSuite"
+   ],
+   "tests": 7,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/snapshotrbac/deprecated_restrictedadmin_test.go",
+   "pkg": "validation/rbac/snapshotrbac",
+   "funcs": [
+    "TestRASnapshotRBACTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10"
+   ],
+   "build": "(validation || infra.any || cluster.any || stress) && !sanity && !extended && (2.8 || 2.9 || 2.10)",
+   "notes": [
+    "skips unless the cluster is RKE2 or K3s",
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/rbac/snapshotrbac/snapshot_rbac_test.go",
+   "pkg": "validation/rbac/snapshotrbac",
+   "funcs": [
+    "TestSnapshotRBACTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || stress) && !sanity && !extended",
+   "notes": [
+    "skips unless the cluster is RKE2 or K3s",
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/rbac/workloads/rbac_cronjob_test.go",
+   "pkg": "validation/rbac/workloads",
+   "funcs": [
+    "TestRbacCronJobTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/workloads/rbac_daemonset_test.go",
+   "pkg": "validation/rbac/workloads",
+   "funcs": [
+    "TestRbacDaemonsetTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/workloads/rbac_deployment_test.go",
+   "pkg": "validation/rbac/workloads",
+   "funcs": [
+    "TestRbacDeploymentTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/workloads/rbac_job_test.go",
+   "pkg": "validation/rbac/workloads",
+   "funcs": [
+    "TestRbacJobTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/rbac/workloads/rbac_statefulset_test.go",
+   "pkg": "validation/rbac/workloads",
+   "funcs": [
+    "TestRbacStatefulsetTestSuite"
+   ],
+   "tests": 6,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/schemas/schemas_test.go",
+   "pkg": "validation/schemas",
+   "funcs": [
+    "TestSchemaChangesTestSuite"
+   ],
+   "tests": 15,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !sanity && !stress",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/serviceaccounts/deprecated_sa_test.go",
+   "pkg": "validation/serviceaccounts",
+   "funcs": [
+    "TestSATestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.9",
+    "2.10",
+    "2.11"
+   ],
+   "build": "(validation || infra.any || cluster.any || sanity) && !stress && !extended && (2.9 || 2.10 || 2.11)",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/shell/shell_test.go",
+   "pkg": "validation/shell",
+   "funcs": [
+    "TestShellTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any) && !stress && !sanity && !extended",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/steve/counts/kubeconfig_count_test.go",
+   "pkg": "validation/steve/counts",
+   "funcs": [
+    "TestKubeconfigCountTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "!pit.daily && !pit.weekly && !pit.event && !pit.harvester.daily && !pit.elemental && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/steve/counts/token_count_test.go",
+   "pkg": "validation/steve/counts",
+   "funcs": [
+    "TestTokenCountTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "!pit.daily && !pit.weekly && !pit.event && !pit.harvester.daily && !pit.elemental && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/steve/namespace_formatter/namespace_formatter_test.go",
+   "pkg": "validation/steve/namespace_formatter",
+   "funcs": [
+    "TestNamespaceFormatterTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "!pit.daily && !pit.weekly && !pit.event && !pit.harvester.daily && !pit.elemental",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/steve/vai/project_scoped_secret_duplicate_project_name_test.go",
+   "pkg": "validation/steve/vai",
+   "funcs": [
+    "TestProjectScopedSecretDuplicateProjectNameTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !stress && !2.8 && !2.9 && !2.10 && !2.11",
+   "notes": []
+  },
+  {
+   "file": "tests/validation/steve/vai/vai_test.go",
+   "pkg": "validation/steve/vai",
+   "funcs": [
+    "TestVaiTestSuite"
+   ],
+   "tests": 3,
+   "profile": "P1",
+   "tier": "settings",
+   "state": [
+    "toggles feature flags"
+   ],
+   "versions": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "(validation || infra.any || cluster.any || extended) && !stress && !2.8 && !2.9 && !2.10 && !2.11",
+   "notes": [
+    "contains conditional or blocked-by-issue skips"
+   ]
+  },
+  {
+   "file": "tests/validation/steve/watch/ownership_watch_test.go",
+   "pkg": "validation/steve/watch",
+   "funcs": [
+    "TestOwnershipWatchTestSuite"
+   ],
+   "tests": 2,
+   "profile": "P0",
+   "tier": "isolated",
+   "state": [],
+   "versions": [
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17"
+   ],
+   "build": "!pit.daily && !pit.weekly && !pit.event && !pit.harvester.daily && !pit.elemental && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "file": "tests/validation/cli/cli_test.go",
+   "reason": "`rancher` CLI binary on PATH"
+  },
+  {
+   "file": "tests/validation/v2prov/encryption_key_rotation_test.go",
+   "reason": "environment flag (config key `environmentFlag`); build tag infra.rke2k3s (provisions or rotates keys on an RKE2/K3s cluster)"
+  }
+ ]
+}

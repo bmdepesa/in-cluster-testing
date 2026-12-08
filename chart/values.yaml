@@ -1,0 +1,51 @@
+rancher:
+  # Required. The Rancher server URL, with or without https:// (for example https://rancher.example.com).
+  url: ""
+  # Required. Name of the cluster the tests run against ("local" for the Rancher management cluster).
+  clusterName: ""
+  # Skip TLS verification (the test framework default). Set to false when Rancher presents a trusted certificate.
+  insecure: true
+  # Optional. Override the minor version used for the version build tags (for example "2.14").
+  # Normally read from <url>/rancherversion.
+  minorVersion: ""
+
+tests:
+  # Comma separated: isolated, settings, disruptive. See eligible-tests.md for what each tier means.
+  tiers: isolated
+  # Optional extended regex matched against "<package> <test function>", for example "rbac/workloads".
+  filter: ""
+  # go test timeout per package.
+  timeout: 45m
+  # Print the selected tests and exit without contacting Rancher.
+  dryRun: false
+
+auth:
+  # mint:   the Job creates a short-lived admin token through the Kubernetes API and deletes it afterwards.
+  #         Install into the Rancher local cluster (the one that runs Rancher). Creates a ClusterRole that can
+  #         create and delete Rancher tokens, so read the README before using it.
+  # secret: use an existing admin token from a Secret (any cluster; no extra RBAC is created).
+  mode: mint
+  # mint mode
+  tokenTTLSeconds: 14400
+  # Optional. Rancher user ID (for example user-abcde) to mint the token for. Default: the user named "admin".
+  adminUserId: ""
+  # secret mode: Secret in the release namespace holding the token as "token-xxxxx:yyyy".
+  existingSecret: ""
+  existingSecretKey: token
+
+image:
+  repository: ""
+  tag: latest
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+job:
+  backoffLimit: 0
+  # Seconds before the finished Job and its pod are removed. 0 disables cleanup (keep it to read logs).
+  ttlSecondsAfterFinished: 86400
+  activeDeadlineSeconds: 21600
+  resources:
+    requests: {cpu: 500m, memory: 1Gi}
+    limits: {memory: 4Gi}
+  nodeSelector: {}
+  tolerations: []

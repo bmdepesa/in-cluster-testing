@@ -1,0 +1,69 @@
+{{- $url := required "rancher.url is required (--set rancher.url=https://rancher.example.com)" .Values.rancher.url -}}
+{{- $cluster := required "rancher.clusterName is required (--set rancher.clusterName=local)" .Values.rancher.clusterName -}}
+{{- $repo := required "image.repository is required" .Values.image.repository -}}
+{{- if not (has .Values.auth.mode (list "mint" "secret")) }}{{ fail "auth.mode must be mint or secret" }}{{ end -}}
+{{- if and (eq .Values.auth.mode "secret") (not .Values.auth.existingSecret) }}{{ fail "auth.existingSecret is required when auth.mode=secret" }}{{ end -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "ict.name" . }}
+  labels: {{- include "ict.labels" . | nindent 4 }}
+spec:
+  backoffLimit: {{ .Values.job.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.job.activeDeadlineSeconds }}
+  {{- if .Values.job.ttlSecondsAfterFinished }}
+  ttlSecondsAfterFinished: {{ .Values.job.ttlSecondsAfterFinished }}
+  {{- end }}
+  template:
+    metadata:
+      labels: {{- include "ict.labels" . | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "ict.name" . }}
+      automountServiceAccountToken: {{ eq .Values.auth.mode "mint" }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.job.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.job.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: tests
+          image: "{{ $repo }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: RANCHER_URL, value: {{ $url | quote }}}
+            - {name: CLUSTER_NAME, value: {{ $cluster | quote }}}
+            - {name: INSECURE, value: {{ .Values.rancher.insecure | quote }}}
+            - {name: RANCHER_MINOR, value: {{ .Values.rancher.minorVersion | quote }}}
+            - {name: TOKEN_MODE, value: {{ .Values.auth.mode | quote }}}
+            - {name: TOKEN_TTL_SECONDS, value: {{ .Values.auth.tokenTTLSeconds | quote }}}
+            - {name: ADMIN_USER_ID, value: {{ .Values.auth.adminUserId | quote }}}
+            - {name: TEST_TIERS, value: {{ .Values.tests.tiers | quote }}}
+            - {name: TEST_FILTER, value: {{ .Values.tests.filter | quote }}}
+            - {name: TEST_TIMEOUT, value: {{ .Values.tests.timeout | quote }}}
+            - {name: DRY_RUN, value: {{ .Values.tests.dryRun | quote }}}
+            {{- if eq .Values.auth.mode "secret" }}
+            - name: RANCHER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.existingSecret }}
+                  key: {{ .Values.auth.existingSecretKey }}
+            {{- end }}
+          resources: {{- toYaml .Values.job.resources | nindent 12 }}
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: results, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
