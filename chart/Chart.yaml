@@ -1,6 +1,0 @@
-apiVersion: v2
-name: rancher-in-cluster-tests
-description: Runs the Rancher backend e2e tests that need only a Rancher URL and a cluster name, as a Job inside a cluster
-type: application
-version: 0.1.0
-appVersion: "0.1.0"

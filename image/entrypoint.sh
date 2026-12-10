@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Runs the selected Rancher backend e2e tests against RANCHER_URL / CLUSTER_NAME from inside a cluster.
 #
-# Required env:  RANCHER_URL, CLUSTER_NAME
+# Required env:  CLUSTER_NAME
+# Rancher URL:   RANCHER_URL if set. Otherwise URL_SOURCE=auto (default) tries the in-cluster Rancher Service
+#                (found by label app=rancher, then rancher.cattle-system.svc) and falls back to the server-url
+#                setting. URL_SOURCE=internal or external uses only one of them. Both lookups need the Job to run
+#                in the Rancher local cluster with the manifest's RBAC.
 # Token:         TOKEN_MODE=mint   (default) create a short-lived admin token through the Kubernetes API of the
 #                                  Rancher local cluster, then delete it on exit. Needs the Job's ServiceAccount
 #                                  RBAC from the chart and the Job to run in the local (management) cluster.
@@ -13,9 +17,9 @@
 #                RESULTS_DIR (default /results), MANIFEST (default /opt/runner/manifest.tsv)
 set -euo pipefail
 
-: "${RANCHER_URL:?RANCHER_URL is required}"
 : "${CLUSTER_NAME:?CLUSTER_NAME is required}"
 TOKEN_MODE="${TOKEN_MODE:-mint}"
+URL_SOURCE="${URL_SOURCE:-auto}"
 TEST_TIERS="${TEST_TIERS:-isolated}"
 TEST_FILTER="${TEST_FILTER:-}"
 TEST_TIMEOUT="${TEST_TIMEOUT:-45m}"
@@ -36,8 +40,48 @@ cleanup() {
 }
 trap cleanup EXIT
 
-HOST="${RANCHER_URL#http://}"; HOST="${HOST#https://}"; HOST="${HOST%%/*}"
+# --- Rancher URL ---------------------------------------------------------------------------------------
+# Order: RANCHER_URL if set; otherwise (URL_SOURCE=auto) the in-cluster Service if it answers, then the
+# server-url setting. URL_SOURCE=internal or external restricts the choice.
 CURL=(curl -fsS --max-time 30); [[ "$INSECURE" == "true" ]] && CURL+=(-k)
+
+reachable() { "${CURL[@]}" "https://${1}/rancherversion" >/dev/null 2>&1; }
+
+internal_candidates() {
+  local found
+  found="$(kubectl get svc -A -l app=rancher -o json 2>/dev/null |
+    jq -r '[.items[] | select(any(.spec.ports[]?; .port == 443))][0] | select(. != null) | "\(.metadata.name).\(.metadata.namespace).svc"' 2>/dev/null)" || found=""
+  [[ -n "$found" ]] && echo "$found"
+  echo "rancher.cattle-system.svc"
+}
+
+resolve_url() {
+  local c ext
+  if [[ "$URL_SOURCE" != "external" ]]; then
+    for c in $(internal_candidates | awk '!seen[$0]++'); do
+      if reachable "$c"; then log "Rancher URL: in-cluster service https://${c}"; RANCHER_URL="https://${c}"; return 0; fi
+      log "in-cluster address ${c} did not answer /rancherversion"
+    done
+    [[ "$URL_SOURCE" == "internal" ]] && return 1
+  fi
+  ext="$(kubectl get setting.management.cattle.io server-url -o jsonpath='{.value}' 2>/dev/null)" || ext=""
+  [[ -n "$ext" ]] || return 1
+  log "Rancher URL: server-url setting ${ext}"
+  RANCHER_URL="$ext"
+}
+
+RANCHER_URL="${RANCHER_URL:-}"
+if [[ -n "$RANCHER_URL" ]]; then
+  log "Rancher URL: RANCHER_URL ${RANCHER_URL}"
+elif [[ "$DRY_RUN" == "true" ]]; then
+  RANCHER_URL="dry-run.invalid"
+else
+  resolve_url || {
+    log "could not determine the Rancher URL (URL_SOURCE=${URL_SOURCE}): no reachable in-cluster service, and the server-url setting is empty or unreadable. Set RANCHER_URL."
+    exit 2
+  }
+fi
+HOST="${RANCHER_URL#http://}"; HOST="${HOST#https://}"; HOST="${HOST%%/*}"
 
 # --- Rancher version -> build tag ----------------------------------------------------------------------
 if [[ -z "${RANCHER_MINOR:-}" ]]; then

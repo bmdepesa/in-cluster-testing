@@ -1,10 +1,10 @@
 # In-cluster testing
 
-A Kubernetes Job that runs a subset of the Rancher backend e2e tests from `tests/` inside a cluster, given only a **Rancher URL** and a **cluster name**.
+A Kubernetes Job that runs a subset of the Rancher backend e2e tests from `tests/` inside a cluster, given only a **cluster name**. It finds the Rancher URL itself.
 
 Nothing in `tests/`, `shepherd/`, `rancher/` or the analysis directories was modified. The selection comes from [`../test-analysis/test-run-requirements.json`](../test-analysis/test-run-requirements.json).
 
-> **Status: not run end to end.** This machine has no Docker, Go or Kubernetes cluster. I checked the selection logic, the shell script's syntax and dry-run, and rendered the Helm chart (`helm lint` and `helm template`). I did **not** build the image, compile the tests or run a Job. The token-minting step (below) is based on reading Rancher's token code, not on running it. Treat the first run as a trial.
+> **Status: not run end to end.** This machine has no Docker, Go or Kubernetes cluster. I checked the selection logic, the shell script's syntax and dry-run, and checked that the manifests parse as YAML. I did **not** build the image, compile the tests or run a Job. The token-minting step (below) is based on reading Rancher's token code, not on running it. Treat the first run as a trial.
 
 ## Which tests
 
@@ -45,18 +45,32 @@ Most files carry `!2.x` build tags. The runner reads the Rancher version from `/
 
 | Input | Source |
 |---|---|
-| Rancher URL | `rancher.url` chart value |
-| Cluster name | `rancher.clusterName` chart value (`local` is allowed, but `projects/project_scoped_secrets_cross_cluster` needs a downstream cluster) |
-| Admin token | Created by the Job itself (`auth.mode=mint`), or read from a Secret (`auth.mode=secret`) |
+| Rancher URL | Found by the Job: the in-cluster Rancher Service first, then the `server-url` setting (see below). `RANCHER_URL` overrides discovery, and the token-secret manifest (any cluster) needs it set |
+| Cluster name | `CLUSTER_NAME` env var in the Job manifest (`local` is allowed, but `projects/project_scoped_secrets_cross_cluster` needs a downstream cluster) |
+| Admin token | Created by the Job itself (`TOKEN_MODE=mint`), or read from a Secret (`TOKEN_MODE=secret`) |
 
-The tests still need a bearer token, because the test framework has no other way to authenticate. The chart removes the need to supply one.
+### Rancher URL discovery
+
+Used when `RANCHER_URL` is not set, and only in the Rancher local cluster. In order:
+
+1. **In-cluster Service.** The Job looks for a Service labelled `app=rancher` that exposes port 443 (assumed to be how the Rancher chart labels it; not verified), and then tries `rancher.cattle-system.svc`. A candidate is used only if `https://<candidate>/rancherversion` answers.
+2. **`server-url` setting.** `kubectl get setting.management.cattle.io server-url -o jsonpath='{.value}'`.
+
+The log says which one was used. Set `URL_SOURCE=internal` or `external` to allow only one of them. If nothing works, the Job stops and asks for `RANCHER_URL`.
+
+Notes:
+- Rancher serves its own certificate on the in-cluster address, so the hostname won't match. That is fine with `INSECURE=true` (the default) and would fail with `INSECURE=false`.
+- Some tests check URLs that Rancher puts in its own output (kubeconfigs and similar). Those use the `server-url` setting, not the address the test connected to. I haven't checked whether any selected test compares the two.
+- The Job's ClusterRole now also lets it list Services in all namespaces, which the discovery needs.
+
+The tests still need a bearer token, because the test framework has no other way to authenticate. The manifest removes the need to supply one.
 
 ### Token modes
 
-- **`mint` (default).** The Job's ServiceAccount creates a `management.cattle.io/v3` Token for the `admin` user straight through the Kubernetes API. It uses a plaintext key, which Rancher accepts for tokens without the `token-hashed` annotation (`pkg/auth/tokens/token_util.go`, `VerifyToken`). The token lives for `auth.tokenTTLSeconds` (default 4 hours) and the script deletes it on exit. It works only when the Job runs in the **Rancher local cluster**, because the Token objects live there.
-- **`secret`.** Use this anywhere else, or if you don't want the chart to hold token-creation rights. Create the token yourself and pass its Secret name.
+- **`mint` (default).** The Job's ServiceAccount creates a `management.cattle.io/v3` Token for the `admin` user straight through the Kubernetes API. It uses a plaintext key, which Rancher accepts for tokens without the `token-hashed` annotation (`pkg/auth/tokens/token_util.go`, `VerifyToken`). The token lives for `TOKEN_TTL_SECONDS` (default 4 hours) and the script deletes it on exit. It works only when the Job runs in the **Rancher local cluster**, because the Token objects live there.
+- **`secret`.** Use this anywhere else, or if you don't want to grant token-creation rights. Create the token yourself and put it in a Secret.
 
-`mint` mode creates a ClusterRole that can **create and delete Rancher tokens and list users**. Anyone who can run a pod with that ServiceAccount can become Rancher admin. Install it only in a namespace you control, and remove the release after use.
+`mint` mode creates a ClusterRole that can **create and delete Rancher tokens and list users**. Anyone who can run a pod with that ServiceAccount can become Rancher admin. Remove it (`kubectl delete -f`) after use.
 
 ## Run it
 
@@ -64,41 +78,43 @@ The tests still need a bearer token, because the test framework has no other way
 # 1. Build and push the image (from the workspace folder)
 ./in-cluster-testing/build-image.sh registry.example.com/rancher-in-cluster-tests:dev --push
 
-# 2. Install in the Rancher local cluster
-helm install qa in-cluster-testing/chart -n rancher-tests --create-namespace \
-  --set image.repository=registry.example.com/rancher-in-cluster-tests --set image.tag=dev \
-  --set rancher.url=https://rancher.example.com \
-  --set rancher.clusterName=downstream-1
+# 2. Edit the two values marked EDIT in manifests/rancher-in-cluster-tests.yaml:
+#    the image and CLUSTER_NAME. Then apply it in the Rancher local cluster.
+kubectl apply -f in-cluster-testing/manifests/rancher-in-cluster-tests.yaml
 
 # 3. Watch it
-kubectl -n rancher-tests logs -f job/qa-tests
+kubectl -n rancher-tests logs -f job/rancher-tests
 
 # 4. Collect results (JUnit XML and JSON, one file pair per package)
 kubectl -n rancher-tests cp <pod>:/results ./results   # while the pod still exists
 
-# 5. Remove it
-helm uninstall qa -n rancher-tests
+# 5. Remove it (this also removes the token-minting RBAC)
+kubectl delete -f in-cluster-testing/manifests/rancher-in-cluster-tests.yaml
 ```
 
-Useful values:
+To use your own token instead (any cluster, no extra RBAC), use `manifests/rancher-in-cluster-tests-token-secret.yaml`. Its header lists the commands, including creating the Secret.
 
-| Value | Purpose |
+Optional env vars on the Job container (most are commented out in the manifest):
+
+| Variable | Purpose |
 |---|---|
-| `tests.tiers=isolated,settings` | Run more tiers |
-| `tests.filter=rbac/workloads` | Run only matching `<package> <suite>` entries |
-| `tests.dryRun=true` | Print what would run and exit (no Rancher connection) |
-| `auth.mode=secret`, `auth.existingSecret=<name>` | Use your own token |
-| `rancher.insecure=false` | Verify Rancher's certificate |
-| `rancher.minorVersion=2.14` | Override version detection (for example for head builds) |
+| `TEST_TIERS=isolated,settings` | Run more tiers (default `isolated`) |
+| `TEST_FILTER=rbac/workloads` | Run only matching `<package> <suite>` entries |
+| `URL_SOURCE=internal` | Use only the in-cluster Service (or `external` for only `server-url`; default `auto`) |
+| `DRY_RUN=true` | Print what would run and exit (no Rancher connection) |
+| `INSECURE=false` | Verify Rancher's certificate |
+| `RANCHER_MINOR=2.14` | Override version detection (for example for head builds) |
+| `TEST_TIMEOUT`, `TOKEN_TTL_SECONDS`, `ADMIN_USER_ID` | Per-package timeout, minted token lifetime, and which Rancher user to mint for |
 
-The pod runs as UID 10001 with no extra capabilities. Results are in an `emptyDir`, so copy them out before the pod is removed, or collect the logs. The Job is deleted after `job.ttlSecondsAfterFinished` (24 hours by default).
+The pod runs as UID 10001 with no extra capabilities. Results are in an `emptyDir`, so copy them out before the pod is removed, or collect the logs. The Job is deleted 24 hours after it finishes (`ttlSecondsAfterFinished`).
 
 ## Files
 
 | Path | Contents |
 |---|---|
 | [`eligible-tests.md`](eligible-tests.md) / [`.json`](eligible-tests.json) | The selected tests and the excluded P0/P1 files |
-| [`chart/`](chart/) | Helm chart: Job, ServiceAccount and (mint mode) ClusterRole and binding |
+| [`manifests/rancher-in-cluster-tests.yaml`](manifests/rancher-in-cluster-tests.yaml) | Namespace, ServiceAccount, ClusterRole and binding (token minting) and the Job |
+| [`manifests/rancher-in-cluster-tests-token-secret.yaml`](manifests/rancher-in-cluster-tests-token-secret.yaml) | The same Job using a token from a Secret; no ClusterRole |
 | [`image/Dockerfile`](image/Dockerfile) | Go toolchain, `kubectl`, `jq`, `gotestsum`, the `tests/` sources and warmed module and build caches |
 | [`image/entrypoint.sh`](image/entrypoint.sh) | Detects the version, gets a token, writes `CATTLE_TEST_CONFIG`, checks the token and cluster, runs each package with `gotestsum` |
 | [`image/manifest.tsv`](image/manifest.tsv) | Package, suite, tier, profile and applicable versions, read by the entrypoint |

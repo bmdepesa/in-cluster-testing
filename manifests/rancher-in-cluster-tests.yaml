@@ -1,0 +1,117 @@
+# Runs the Rancher backend e2e tests that need only a Rancher URL and a cluster name.
+#
+# Edit the two values marked EDIT (image, CLUSTER_NAME), then:
+#   kubectl apply -f rancher-in-cluster-tests.yaml
+#   kubectl -n rancher-tests logs -f job/rancher-tests
+#   kubectl delete -f rancher-in-cluster-tests.yaml        # when done (also revokes the RBAC below)
+#
+# This file uses TOKEN_MODE=mint: the Job creates a short-lived Rancher admin token through the Kubernetes API
+# and deletes it when it finishes. That only works in the Rancher LOCAL cluster, and the ClusterRole below lets
+# anyone who can run a pod as this ServiceAccount become Rancher admin. The Rancher URL is found
+# automatically (the in-cluster Rancher Service, else the server-url setting), so it is not set here. To run anywhere else, or without that
+# role, use rancher-in-cluster-tests-token-secret.yaml instead.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rancher-tests
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rancher-tests
+  namespace: rancher-tests
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rancher-tests-token-minter
+rules:
+  - apiGroups: ["management.cattle.io"]
+    resources: ["tokens"]
+    verbs: ["create", "get", "delete"]
+  - apiGroups: ["management.cattle.io"]
+    resources: ["users"]
+    verbs: ["list"]
+  - apiGroups: ["management.cattle.io"]
+    resources: ["settings"]
+    resourceNames: ["server-url"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rancher-tests-token-minter
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rancher-tests-token-minter
+subjects:
+  - kind: ServiceAccount
+    name: rancher-tests
+    namespace: rancher-tests
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rancher-tests
+  namespace: rancher-tests
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 21600
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: rancher-tests
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tests
+          image: registry.example.com/rancher-in-cluster-tests:dev   # EDIT: the image from build-image.sh
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: CLUSTER_NAME
+              value: "local"                                         # EDIT: cluster to test ("local" or a downstream name)
+            - name: TOKEN_MODE
+              value: "mint"
+            # Optional settings (defaults shown):
+            # - name: URL_SOURCE        # auto (default: in-cluster service, then server-url) | internal | external
+            #   value: "auto"
+            # - name: RANCHER_URL       # skip discovery and use this URL
+            #   value: "https://rancher.example.com"
+            - name: TEST_TIERS          # isolated | settings | disruptive, comma separated
+              value: "isolated"
+            # - name: TEST_FILTER       # regex on "<package> <suite>", e.g. rbac/workloads
+            #   value: ""
+            # - name: DRY_RUN           # "true" prints the selected tests and exits, without contacting Rancher
+            #   value: "false"
+            # - name: INSECURE          # "false" verifies Rancher's certificate
+            #   value: "true"
+            # - name: RANCHER_MINOR     # override version detection, e.g. "2.14"
+            #   value: ""
+            # - name: TEST_TIMEOUT      # go test timeout per package
+            #   value: "45m"
+            # - name: TOKEN_TTL_SECONDS
+            #   value: "14400"
+            # - name: ADMIN_USER_ID     # Rancher user ID to mint for; default is the user named "admin"
+            #   value: ""
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 4Gi}
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: results, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
